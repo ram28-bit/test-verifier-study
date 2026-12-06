@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tests-lie-verifier-study"
+version = "0.1.0"
+description = "Controlled fault-injection benchmark measuring how often existing tests lie about C-to-Rust translations, and a cost-calibrated verification ladder."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pyyaml>=6.0",
+    "pandas>=2.0",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+# Anthropic SDK, only needed for the optional LLM-assisted generators.
+llm = ["anthropic>=0.40"]
+dev = ["pytest>=7.4", "hypothesis>=6.90", "ruff>=0.5"]
+
+[project.scripts]
+tlv = "actor_harness.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

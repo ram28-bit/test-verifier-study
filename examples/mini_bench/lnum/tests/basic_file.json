@@ -1,0 +1,14 @@
+{
+  "name": "basic_file",
+  "argv": [
+    "a.txt"
+  ],
+  "stdin_hex": "",
+  "files": {
+    "a.txt": {
+      "text": "alpha\nbeta\ngamma\n"
+    }
+  },
+  "expected_stdout_hex": "20202020203109616c7068610a20202020203209626574610a2020202020330967616d6d610a",
+  "expected_exit_code": 0
+}

@@ -1,0 +1,37 @@
+# Smoke-test configuration for the bundled single-utility example
+# (examples/mini_bench/lnum). Same schema as verifier_experiment_config.yaml,
+# with smaller budgets and separate output paths so it never touches real study data.
+#
+#   make mini        # needs cargo; cargo-mutants / cargo-llvm-cov / Kani are optional
+
+benchmark:
+  name: mini_bench
+  data_dir: examples/mini_bench
+  cli_timeout_sec: 5.0
+
+fault_injection:
+  seed: 42
+  max_cargo_mutants_per_repo: 0        # semantic injector only (cargo-mutants not required)
+  semantic_mutants_per_category: 3
+  filter_uncovered_lines: true         # applied only if cargo-llvm-cov is installed
+
+verifiers:
+  tier1_existing_tests:
+    enabled: true
+    timeout_sec: 60.0
+  tier2_diff_fuzz:
+    enabled: true
+    input_budgets: [50, 250, 1000]
+    time_budgets_sec: [0.5, 2.0, 10.0]
+    max_wall_clock_sec: 10.0
+    seed: 42
+  tier3_symbolic_kani:
+    enabled: false
+
+paths:
+  build_dir: build/mini
+  mutants_dir: data/mini_mutants
+  baseline_manifest: data/mini_baseline_manifest.json
+  runs_dir: runs
+  artifacts_dir: artifacts/mini
+  cache_dir: cache/mini

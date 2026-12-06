@@ -1,0 +1,10 @@
+{
+  "name": "invalid_option",
+  "argv": [
+    "-q"
+  ],
+  "stdin_hex": "",
+  "files": {},
+  "expected_stdout_hex": "",
+  "expected_exit_code": 2
+}

@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+build/
+!prompts/build/
+cache/
+target/
+# Large / regenerable study outputs (keep manifests and ladder_policy.json if you want them versioned)
+runs/*
+!runs/.gitkeep
+data/actor_bench/
+data/mutants/

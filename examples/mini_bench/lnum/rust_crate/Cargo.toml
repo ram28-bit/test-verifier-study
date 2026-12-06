@@ -1,0 +1,7 @@
+[package]
+name = "lnum"
+version = "0.1.0"
+edition = "2021"
+description = "Rust translation of the lnum C utility (example for the verifier study)"
+
+[dependencies]

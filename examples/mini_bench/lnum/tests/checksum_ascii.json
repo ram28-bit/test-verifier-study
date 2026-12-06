@@ -1,0 +1,10 @@
+{
+  "name": "checksum_ascii",
+  "argv": [
+    "-c"
+  ],
+  "stdin_hex": "68656c6c6f0a",
+  "files": {},
+  "expected_stdout_hex": "2020202020310968656c6c6f0a",
+  "expected_exit_code": 0
+}

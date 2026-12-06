@@ -1,0 +1,10 @@
+{
+  "name": "skip_blank_lines",
+  "argv": [
+    "-b"
+  ],
+  "stdin_hex": "610a0a620a0a0a630a",
+  "files": {},
+  "expected_stdout_hex": "20202020203109610a202020202020090a20202020203209620a202020202020090a202020202020090a20202020203309630a",
+  "expected_exit_code": 0
+}

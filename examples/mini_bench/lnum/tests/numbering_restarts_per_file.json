@@ -1,0 +1,18 @@
+{
+  "name": "numbering_restarts_per_file",
+  "argv": [
+    "x.txt",
+    "y.txt"
+  ],
+  "stdin_hex": "",
+  "files": {
+    "x.txt": {
+      "text": "1\n2\n3\n"
+    },
+    "y.txt": {
+      "text": "a\nb\n"
+    }
+  },
+  "expected_stdout_hex": "20202020203109310a20202020203209320a20202020203309330a20202020203109610a20202020203209620a",
+  "expected_exit_code": 0
+}

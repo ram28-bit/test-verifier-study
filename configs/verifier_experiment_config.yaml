@@ -1,0 +1,92 @@
+# Experiment Configuration: "How Often Do Tests Lie?" Verifier Study
+#
+# Every key from the original prompt-pack config is preserved with its original
+# value. Keys marked "[added]" are new in v0.1.0 and have safe defaults, so the
+# file stays loadable by older tooling that ignores them.
+# Unknown keys are rejected on load (typos fail loudly instead of silently).
+
+benchmark:
+  name: actor_cli_63
+  data_dir: data/actor_bench
+  require_byte_identical_stdout: true
+  require_byte_identical_stderr: false  # set true for strict CLI parity; false checks exit-code + stdout parity
+  require_exit_code_match: true
+  cli_timeout_sec: 5.0
+  # [added] Extra arguments appended to every `cargo build` / `cargo test`
+  # invocation, e.g. ["--offline"] or ["--locked"].
+  cargo_extra_args: []
+  # [added] Compiler used for the C reference binaries (bin_c) and its flags.
+  c_compiler: cc
+  c_optimization_flag: -O2
+  # [added] Timeouts (seconds) for building one C utility / one Rust crate.
+  c_build_timeout_sec: 300.0
+  rust_build_timeout_sec: 900.0
+
+fault_injection:
+  seed: 42
+  max_cargo_mutants_per_repo: 30
+  semantic_mutants_per_category: 5
+  semantic_categories:
+    - utf8_lossy_coercion
+    - integer_overflow_or_sign_cast
+    - c_string_nul_and_slice_bounds
+    - exit_code_or_error_swallowing
+    - state_or_flag_reset_omission
+  filter_uncovered_lines: true
+
+verifiers:
+  tier1_existing_tests:
+    enabled: true
+    timeout_sec: 30.0
+
+  tier2_diff_fuzz:
+    enabled: true
+    input_budgets: [50, 250, 1000, 5000]
+    max_wall_clock_sec: 30.0
+    byte_mutation_rate: 0.35
+    inject_invalid_utf8_prob: 0.25
+    inject_nul_byte_prob: 0.15
+    # [added] Wall-clock checkpoints (seconds) evaluated on the same campaign
+    # as the input-count budgets, so both cost axes come from one run.
+    time_budgets_sec: [0.5, 2.0, 10.0, 30.0]
+    # [added] Seed of the deterministic fuzz-input stream. The same stream is
+    # replayed against every mutant of a utility (fair, reproducible comparison).
+    seed: 42
+
+  tier3_symbolic_kani:
+    enabled: true
+    unwind_bound: 16
+    timeout_sec: 60.0
+
+cost_model:
+  # Standard cloud compute rate (e.g., 4-vCPU worker at ~$0.16/hr = $0.0000444/sec)
+  cpu_core_usd_per_sec: 0.0000111
+  llm_seed_gen_model: claude-haiku-4-5
+  llm_input_usd_per_1m: 0.80
+  llm_output_usd_per_1m: 4.00
+  # NOTE: the model name and the two LLM prices above are inputs to the cost
+  # model, not facts the code verifies. Check them against the provider's
+  # current price list before reporting dollar figures in a paper.
+
+# [added] Ladder optimizer settings (src/analysis/ladder_optimizer.py).
+ladder_optimizer:
+  # Recommended ladder = cheapest ladder whose recall on *detectable* mutants
+  # (those caught by at least one check) reaches this fraction.
+  target_recall: 0.95
+  # Largest number of stages considered in one ladder.
+  max_stages: 3
+  # Force the existing test suite to run first (mirrors a real migration
+  # pipeline in which project tests always run before extra gates).
+  tests_first: false
+
+# [added] Where artifacts live. Relative paths resolve against the project root
+# (the directory that contains this configs/ folder's parent).
+paths:
+  build_dir: build
+  mutants_dir: data/mutants
+  baseline_manifest: data/verified_baseline_manifest.json
+  runs_dir: runs
+  artifacts_dir: artifacts
+  cache_dir: cache
+  prompts_dir: prompts
+  kani_harness_dir: data/kani_harnesses

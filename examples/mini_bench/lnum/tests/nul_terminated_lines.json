@@ -1,0 +1,10 @@
+{
+  "name": "nul_terminated_lines",
+  "argv": [
+    "-z"
+  ],
+  "stdin_hex": "700071007200",
+  "files": {},
+  "expected_stdout_hex": "202020202031097000202020202032097100202020202033097200",
+  "expected_exit_code": 0
+}
